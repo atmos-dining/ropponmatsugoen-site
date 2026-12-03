@@ -628,6 +628,23 @@ body[data-page="course"] .course-grid{
   margin-bottom: 6px;
 }
 
+@media (max-width: 640px){
+  .course-title-intro,
+  .course-title-name{
+    display: block;
+  }
+
+  .course-title-intro{
+    margin-bottom: 4px;
+  }
+
+  .course-title-intro > span,
+  .course-title-name > span{
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+
 .course-price{
   font-weight: 700;
   color: var(--primary);
