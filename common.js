@@ -140,8 +140,10 @@
         const hash = location.hash;
         if (hash) {
           setTimeout(() => {
-            const target = document.querySelector(hash);
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
+            const target = document.getElementById(hash.slice(1));
+            if (!target) return;
+            target.closest('.course-details')?.setAttribute('open', '');
+            target.scrollIntoView({ behavior: 'smooth' });
           }, 400);
         }
       })
@@ -186,6 +188,31 @@
     sections.forEach(sec => io.observe(sec));
   }
 
+  function initGA4Tracking() {
+    document.addEventListener('click', (event) => {
+      if (typeof gtag !== 'function') return;
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+
+      if (href.startsWith('tel:')) {
+        gtag('event', 'phone_click', {
+          event_category: 'contact',
+          event_label: href.slice(4),
+          page_location: location.href
+        });
+      }
+
+      if (/(?:toreta|autoreserve|hotpepper|pos-reserve)/.test(new URL(link.href).hostname)) {
+        gtag('event', 'reservation_click', {
+          event_category: 'conversion',
+          event_label: link.textContent.trim().slice(0, 50),
+          page_location: location.href
+        });
+      }
+    });
+  }
+
   /* -------------------------------------------------------
    * 初期化
    * ------------------------------------------------------- */
@@ -194,6 +221,7 @@
     loadBottom();
     initPageTop();
     initScrollReveal();
+    initGA4Tracking();
   });
 
 })();

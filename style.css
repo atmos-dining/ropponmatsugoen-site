@@ -585,6 +585,10 @@ body:not(.is-home) .section{
   gap: 20px;
 }
 
+body[data-page="course"] .course-grid{
+  align-items: start;
+}
+
 .course-variant{
   font-size: 13px;
   font-weight: 700;
@@ -635,6 +639,38 @@ body:not(.is-home) .section{
   color: #555;
   padding-left: 1.2em;
   list-style: disc;
+}
+
+.course-details,
+.course-details-link{
+  margin-top: 12px;
+}
+
+.course-details summary,
+.course-details-link{
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.course-details summary{
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.course-details-link{
+  display: inline-block;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.course-details-body{
+  padding-top: 6px;
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+
+.course-details-body .course-list li + li{
+  margin-top: 4px;
 }
 
 .course-note{
